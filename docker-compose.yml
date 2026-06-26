@@ -1,0 +1,15 @@
+services:
+  jobgenagent:
+    image: jobgenagent:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app/src
+    entrypoint: ["xdisplay"]
+    command: ["python", "-m", "main"]
+    env_file:
+      - .env
+    volumes:
+      - ./JobGen.db:/app/src/JobGen.db
+      - ./src/storage_states:/app/src/storage_states
+    shm_size: "1g"
